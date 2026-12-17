@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "version": "12.1.11",
+  "version": "12.1.12",
   "notesUrl": "https://pavel-zheltiakov.github.io/AvaDevTools/releases.html",
   "notes": [
     {
       "kind": "p",
-      "text": "See the value, shape the gradient, and follow the binding."
+      "text": "Find a burst of activity on the Timeline and follow a single event through your app."
     },
     {
       "kind": "h1",
@@ -13,27 +13,19 @@
     },
     {
       "kind": "bullet",
-      "text": "Color previews \u2014 view solid colors and gradients over a transparency checkerboard, with contrasting hex labels for solid colors."
+      "text": "Activity over time \u2014 click a bar or drag across the chart to inspect a time range."
     },
     {
       "kind": "bullet",
-      "text": "Gradient editor \u2014 drag linear-gradient endpoints and stops, rotate the direction, edit brush geometry, and copy the current brush as XAML."
+      "text": "Origin colors \u2014 see how many rows came from each source in a bar or selection."
     },
     {
       "kind": "bullet",
-      "text": "Binding editor \u2014 follow live values through a flow diagram with property completion, converter stages, errors, and return-flow testing."
+      "text": "Timeline search \u2014 combine words across event names, sources, routes, handlers and call stacks."
     },
     {
       "kind": "bullet",
-      "text": "MultiBinding \u2014 group inputs by source instance and open each child\u2019s own flow diagram with independent converter, format, null and fallback settings."
-    },
-    {
-      "kind": "bullet",
-      "text": "Converter picker \u2014 select application, resource and standard Avalonia converters using the binding\u2019s single-value or multi-value interface."
-    },
-    {
-      "kind": "bullet",
-      "text": "Thickness editor \u2014 edit four sides around a content rectangle, with Enter advancing to the next input."
+      "text": "Activity filters \u2014 isolate handled or unhandled events or choose the activity types to display."
     },
     {
       "kind": "h1",
@@ -41,11 +33,15 @@
     },
     {
       "kind": "bullet",
-      "text": "Source links \u2014 open property attributes, property-element bindings and identifiable code assignments with the shared blue editor button."
+      "text": "Event capture \u2014 choose Common, All or None from the registered routed events."
     },
     {
       "kind": "bullet",
-      "text": "Desktop display preview \u2014 starts hidden until selected; phone previews remain visible by default."
+      "text": "Timeline details \u2014 hover over a symbol for its meaning or open a row to see where the event was handled."
+    },
+    {
+      "kind": "bullet",
+      "text": "Logs \u2014 scan aligned timestamps, severity labels and areas alongside wrapped messages."
     },
     {
       "kind": "h1",
@@ -53,15 +49,15 @@
     },
     {
       "kind": "bullet",
-      "text": "Binding indicators \u2014 direct XAML values no longer appear as bindings, and temporary binding edits no longer appear as animations."
+      "text": "Late registrations \u2014 reopening the event picker includes events registered after DevTools opened."
     },
     {
       "kind": "bullet",
-      "text": "Binding experiments \u2014 protect the original binding\u2019s source from experiment values and restore reverse updates on reset."
+      "text": "Nested events \u2014 raising a second event inside a handler preserves the outer route."
     },
     {
       "kind": "bullet",
-      "text": "Popup discovery \u2014 recover already-open popups on Avalonia versions that expose the open-popup lists."
+      "text": "Route labels \u2014 direct and tunnel-only events now show the correct direction."
     }
   ]
 }

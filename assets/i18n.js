@@ -12,13 +12,87 @@ en: {
     get: 'Get started', stories: 'See it in action', copy: 'copy',
   },
   video: { h: 'See it in action', sub: 'A real workflow: pick, edit, trace, watch events fire — fifty seconds from F12 to fixed.' },
-  wn: { h: "What's New in 12.1.11", docs: 'Documentation →', notes: 'Version history →' },
+  wn: { h: "What's New in 12.1.12", docs: 'Documentation →', notes: 'Version history →' },
   video2: { h: 'The smart tree, in 40 seconds', sub: 'Pick, peel hidden levels, open folds precisely, hide noise, scope and search — one continuous workflow.' },
   video3: { h: 'Value tracking, in 45 seconds', sub: 'Track one property across the whole tree: colors by value, a live legend, fold-to-changes and pinned rows — one continuous workflow.' },
   stories: {
-    h: 'Stories', wn: 'editors',
+    h: 'Stories', wn: 'activity',
     lead: 'Every major feature as a step-by-step story: scroll, and each action unfolds exactly the way it happens on screen — at your pace, nothing to scrub or rewind.',
     list: [
+      {
+        "key": "activity",
+        "h": "Trace a burst of activity",
+        "sub": "Find a burst of activity on the Timeline and follow a single event through your app.",
+        "steps": [
+          {
+            "t": "Trace a burst of activity",
+            "d": "Find a burst of activity on the Timeline and follow a single event through your app.",
+            "newsTitle": "What's New in 12.1.12",
+            "news": [
+              {
+                "k": "Activity over time",
+                "d": "click a bar or drag across the chart to inspect a time range."
+              },
+              {
+                "k": "Origin colors",
+                "d": "see how many rows came from each source in a bar or selection."
+              },
+              {
+                "k": "Timeline search",
+                "d": "combine words across event names, sources, routes, handlers and call stacks."
+              },
+              {
+                "k": "Activity filters",
+                "d": "isolate handled or unhandled events or choose the activity types to display."
+              },
+              {
+                "k": "Event capture",
+                "d": "choose Common, All or None from the registered routed events."
+              },
+              {
+                "k": "Timeline details",
+                "d": "hover over a symbol for its meaning or open a row to see where the event was handled."
+              },
+              {
+                "k": "Logs",
+                "d": "scan aligned timestamps, severity labels and areas alongside wrapped messages."
+              },
+              {
+                "k": "Late registrations",
+                "d": "reopening the event picker includes events registered after DevTools opened."
+              },
+              {
+                "k": "Nested events",
+                "d": "raising a second event inside a handler preserves the outer route."
+              },
+              {
+                "k": "Route labels",
+                "d": "direct and tunnel-only events now show the correct direction."
+              }
+            ]
+          },
+          {
+            "img": "story/u06.png",
+            "t": "Choose what to record",
+            "d": "Observe a control, then open Capture events. Common selects frequent actions. All includes high-volume input such as pointer moves. Reopen the picker after a new control registers events."
+          },
+          {
+            "img": "story/u02.png",
+            "t": "Read the bars",
+            "d": "Each bar counts matching rows in one interval. Its colored segments match the Origin badges. Hover over a bar for counts by origin."
+          },
+          {
+            "img": "story/u07.png",
+            "t": "Isolate the first burst",
+            "d": "Drag across the first group of bars. Four rows remain, including a binding warning and a click. Clear range keeps your search and activity filters."
+          },
+          {
+            "img": "story/u05.png",
+            "t": "Follow the click",
+            "d": "Open Button.Click to see the source, route and handlers. The marked hop shows where the event became handled."
+          }
+        ]
+      },
       { key: 'editors', h: "Property editors", sub: "See the value, shape the gradient, and follow the binding.",
         steps: [
           { t: "Property editors", d: "See the value, shape the gradient, and follow the binding.", newsTitle: "What's New in 12.1.11", news: [{"k":"Color previews","d":"view solid colors and gradients over a transparency checkerboard, with contrasting hex labels for solid colors."},{"k":"Gradient editor","d":"drag linear-gradient endpoints and stops, rotate the direction, edit brush geometry, and copy the current brush as XAML."},{"k":"Binding editor","d":"follow live values through a flow diagram with property completion, converter stages, errors, and return-flow testing."},{"k":"MultiBinding","d":"group inputs by source instance and open each child’s own flow diagram with independent converter, format, null and fallback settings."},{"k":"Converter picker","d":"select application, resource and standard Avalonia converters using the binding’s single-value or multi-value interface."},{"k":"Thickness editor","d":"edit four sides around a content rectangle, with Enter advancing to the next input."},{"k":"Source links","d":"open property attributes, property-element bindings and identifiable code assignments with the shared blue editor button."},{"k":"Desktop display preview","d":"starts hidden until selected; phone previews remain visible by default."},{"k":"Binding indicators","d":"direct XAML values no longer appear as bindings, and temporary binding edits no longer appear as animations."},{"k":"Binding experiments","d":"protect the original binding’s source from experiment values and restore reverse updates on reset."},{"k":"Popup discovery","d":"recover already-open popups on Avalonia versions that expose the open-popup lists."}] },
@@ -412,7 +486,7 @@ en: {
       { i: '🧩', t: 'Styles & value frames', d: 'Every applied style, theme and local value with its setters, priority and active state. Edit setter values as live local overrides.' },
       { i: '🧊', t: '3D exploded view', d: 'Your window as textured layers in 3D — orbit, zoom, click to select. Visual, merged or logical tree granularity.' },
       { i: '🔗', t: 'Go to source', d: 'file:line for elements, styles, bindings and view models. Syntax-highlighted XAML/C# previews — and links open your own IDE: Rider, VS Code or Visual Studio, on any OS.' },
-      { i: '⏱', t: 'Timeline', d: 'Routed events, property changes, VM notifies and focus changes in one chronological feed, scoped to a watchlist you control. Cause links connect a notify to the bound update it produced; every entry opens full details.' },
+      { i: '⏱', t: 'Timeline', d: "Search across sources and handlers, then drag over the color-coded chart to inspect the events behind a spike." },
     { i: '🕰', t: 'Cause capture', d: 'Every recorded change carries the call stack that caused it, trimmed to your own frames. Reproduce once and read all the culprits in order, each frame linking to its source — no breakpoint per hit. Break next escalates to the debugger for exactly one change.' },
     { i: '📈', t: 'Perf lane', d: 'Slow frames and layout passes filed into the same feed as everything else, so a stall is readable next to what the app was doing. Slow is measured against the budget your display actually keeps, never an average.' },
     { i: '🤖', t: 'Let an agent look (MCP)', d: 'A Model Context Protocol endpoint on loopback, off unless asked for and read-only until you say otherwise: twenty-nine tools hand a coding agent the tree, properties, styles, layout, resources, problems, timeline, logs and screenshots of the running application — and, behind a switch of its own, the ability to click and type in it.' },
@@ -749,12 +823,19 @@ options.ApplyLanguage = culture =&gt; Strings.Reload(culture);
 <p>Values are read when the card opens and instances are held weakly — inspecting never keeps your objects alive.</p>` },
       { id: 'timeline', t: 'Timeline', html: `<p>The <b>Timeline</b> tab interleaves routed events, property changes, view-model notifies, focus changes and binding errors in one chronological feed — so "the slider moved, then the VM notified, then the binding wrote the value" reads as three adjacent rows, not three separate tools.</p>
 <h3>Step 1. Build a watchlist</h3>
-<p>Nothing is recorded until something is on the watchlist. Add to it from anywhere:</p>
+<p>Watch an element to capture its property changes and routed events from its subtree. Focus and binding diagnostics can appear without a watchlist.</p>
 <ol class="steps"><li>Right-click a tree element → <b>Observe in Timeline</b> (or <b>Observe DataContext</b>).</li>
-<li>Or press <b>＋ whole window</b> to observe everything at once.</li>
+<li>Choose <b>＋ whole app</b> or <b>＋ whole window</b> to widen the scope.</li>
 <li>Or 👁 a view model from any inspector card.</li></ol>
 <h3>Step 2. Read the feed</h3>
-<div class="shot"><img src="assets/img/docs/tl-feed.png" alt="The timeline feed: watching chips, lane toggles, and interleaved event, change and notify rows"><span class="cap">Watching chips on top, lane toggles in the toolbar, quiet stretches folded into ⋯ +N s markers.</span></div>
+<div class="shot"><img src="assets/img/docs/tl-feed.png" alt="Read the bars"><span class="cap">Each bar counts matching rows in one interval. Its colored segments match the Origin badges. Hover over a bar for counts by origin.</span></div>
+<h4>Choose what to record</h4>
+<p>Observe a control, then open Capture events. Common selects frequent actions. All includes high-volume input such as pointer moves. Reopen the picker after a new control registers events.</p>
+<p><b>UI</b> identifies built-in Avalonia elements. <b>App</b> marks types in the application assembly and <b>Custom</b> marks separate control libraries. <b>VM</b> identifies property notifications, <b>System</b> covers focus, binding diagnostics and performance, and <b>Agent</b> marks injected input. A button stays UI even when an app handler runs.</p>
+<h4>Find an event</h4>
+<p>Under <b>All activity</b>, choose <b>Events only</b>, <b>Handled events</b>, <b>Unhandled events</b> or individual types. Each search word must match somewhere in the row. Try <b>UI click</b>, <b>VM throttle</b> or a handler name. Search includes route elements, argument types and recorded call stacks. Press Escape in the search box to clear the text.</p>
+<p>Click one bar or drag in either direction. The selected times stay fixed as new rows arrive. <b>Clear range</b> removes the time filter. <b>Reset</b> clears all display filters without changing capture. Hover over an icon for its meaning.</p>
+<div class="shot"><img src="assets/img/docs/tl-range.png" alt="Isolate the first burst"><span class="cap">Drag across the first group of bars. Four rows remain, including a binding warning and a click. Clear range keeps your search and activity filters.</span></div>
 <ul><li><b>⚡ Events</b> — routed events chosen from the registry (the Common preset enables automatically) whose source lies inside an observed element's subtree.</li>
 <li><b>◆ Property changes</b> — styled, attached and direct property changes of the observed elements: old → new, priority, and a <em>⇠ binding</em> mark when a binding produced the value. Noisy properties (Bounds, IsPointerOver, …) stay hidden unless "Noisy" is on.</li>
 <li><b>↻ Notifies</b> — <code>INotifyPropertyChanged</code> from observed view models, with the fresh value.</li>
@@ -843,11 +924,11 @@ options.ApplyLanguage = culture =&gt; Strings.Reload(culture);
 <h3>3D</h3><ul><li>Exploded 3D view textured from a live snapshot. Drag to orbit, wheel to zoom, click a card to select in the tree.</li>
 <li>Granularity: <em>Visual · merged</em> (wrappers collapsed), <em>Visual · all</em>, or <em>Logical</em>. "Reset view" restores the camera.</li><li><b>Own paint</b> textures every card with only the pixels no card in front of it covers, so a parent stops repeating the picture of its children; <b>Depth</b> spreads the stack, <b>Opacity</b> fades the far end of it.</li></ul>
 <div class="shot"><img src="assets/img/docs/view-3d.png" alt="The exploded 3D view of the window's visual layers"><span class="cap">158 layers of the live window, orbitable — click any card to select it in the tree.</span></div>
-<h3>Timeline</h3><ul><li>Events, property changes, VM notifies, focus changes and binding errors in one feed, scoped to a watchlist — with cause links, a binding walk-through and the instance inspector. See <a href="#timeline">Timeline</a>.</li>
+<h3>Timeline</h3><ul><li>Search across sources and handlers, then drag over the color-coded chart to inspect the events behind a spike.</li><li>Events, property changes, VM notifies, focus changes and binding errors in one feed, scoped to a watchlist — with cause links, a binding walk-through and the instance inspector. See <a href="#timeline">Timeline</a>.</li>
 <li>The violet <b>⌁ Input</b> lane carries what an agent did to the application — every click, key and drag it injected, above the changes they caused. See <a href="#mcpinput">Input over MCP: click, type, drag</a>.</li></ul>
 <h3>Problems</h3><ul><li>Only what is broken — binding failures, error logs — errors before warnings, each with a plain reason, a reveal-in-tree link and the full binding walk. Scan now catches bindings that failed before DevTools opened. See <a href="#problems">Problems pane</a>.</li></ul>
 <h3>MCP Server</h3><ul><li>There while the endpoint is listening, gone when it is not: what is listening, on which port and under which name, the one line that registers this application with your agent, and every tool with the number of calls an agent has made to it — failures counted apart. Every tool that writes to the application — the ones that click and type, the ones that freeze, the one that varies the circumstances — is marked <b>⌁</b> in that list, so what an agent could have done to it is readable without knowing the names by heart. The switch, the port and the three permissions are on the ⚙ card's MCP page. See <a href="#mcp">Let an agent look</a>.</li></ul>
-<h3>Logs</h3><ul><li>Live Avalonia logger output with Pause, level, area and text filters. Captures at Warning by default. Entries produced by the DevTools UI itself are dropped and appends are batched — verbose logging can't freeze the tool.</li>
+<h3>Logs</h3><ul><li>Timestamps, severity and area align across rows. Long messages wrap under their first line. Lower the capture level before reproducing a problem to see less severe messages.</li><li>Live Avalonia logger output with Pause, level, area and text filters. Captures at Warning by default. Entries produced by the DevTools UI itself are dropped and appends are batched — verbose logging can't freeze the tool.</li>
 <li><code>LogCapture.Publish</code> feeds the pane the application's own events — see <a href="#applogs">App log feed</a>.</li></ul>
 <h3>Session</h3><ul><li>Record what the application receives, freeze what should be true while it still is, and replay it — in the window at four paces, or headless on a build machine. The first divergence stops the run with the reason, a screenshot and the element selected in the tree. See <a href="#session">Keep the repro: record, check, replay</a>.</li></ul>
 <h3>Variants</h3><ul><li>Pick a property, pick a value, press Add — theme, text scale, window size, text direction, language — then press <b>Check variants</b> and the application is read again at every value on the list, reporting only what got worse and putting everything back. Every axis says what it varies and names a few of its values; the list is remembered against that application, and an application can register axes of its own.</li><li>Read the result three ways — by variant, as a table of variant, problem and the elements it happened to, or one problem at a time with its screenshot filling the pane — and <b>Save as PDF</b> takes the whole run out of the tab, pictures and all. Findings join the Problems pane under <b>Variants</b>. See <a href="#conditions">It only looks right in your conditions</a>.</li></ul>` },
@@ -1226,11 +1307,13 @@ this.AttachAvaDevTools(new DevToolsOptions { McpServer = true, McpAllowInput = t
     McpAllowInput        = <span class="k">true</span>,                               <span class="c">// let an agent click, type and drag — default: false</span>
     McpAllowVariants     = <span class="k">true</span>,                             <span class="c">// let an agent read it under other variants — default: false</span>
 });</code></pre>
+<p>Use the Timeline toolbar to choose events and filter rows. These settings require no startup options.</p>
 <p>The five <code>Mcp*</code> options are described in <a href="#mcp">Let an agent look (MCP)</a> and <a href="#mcpinput">Input over MCP: click, type, drag</a> and <a href="#conditions">It only looks right in your conditions</a>. Everything else is off or absent unless asked for, and the settings a user saves in the <a href="#settings">⚙ card</a> win over what the code passes here.</p>` },
       { id: 'env', t: 'Environment variables', html: `<table>
 <tr><th>Variable</th><th>Meaning</th></tr>
 <tr><td><code>AVA_DEVTOOLS_AUTO_OPEN=1</code></td><td>Open DevTools automatically when a window loads.</td></tr>
 <tr><td><code>AVA_DEVTOOLS_TAB=3D</code></td><td>Preselect a tab (any tab header) on open.</td></tr>
+<tr><td><code>AVA_DEVTOOLS_TAB=Timeline</code></td><td>Open directly on the Timeline tab.</td></tr>
 <tr><td><code>AVA_DEVTOOLS_EDITOR</code></td><td>Editor command template with <code>{file}</code> / <code>{line}</code> — overrides IDE detection.</td></tr>
 <tr><td><code>AVA_DEVTOOLS_SRC_ROOT</code></td><td>Source root for resolving files when auto-detection fails.</td></tr>
 <tr><td><code>AVA_DEVTOOLS_LOG_LEVEL=Verbose</code></td><td>Initial log capture level.</td></tr>
@@ -1244,6 +1327,7 @@ this.AttachAvaDevTools(new DevToolsOptions { McpServer = true, McpAllowInput = t
 </table>
 <p class="tip">The five <code>MCP</code> variables are a starting state, not the last word: the switches on the <a href="#settings">⚙ card</a>'s MCP page are saved per machine and win over them. A port you closed in the tool stays closed on the next run, whatever the launcher exports.</p>` },
       { id: 'limits', t: 'Limitations', html: `<ul>
+<li>Timeline shows up to 2,000 matching rows. Older rows can expire during capture. The picker lists registered Avalonia routed events, not arbitrary CLR events. Controls with the same owner and event name share a picker entry.</li>
 <li>Binding experiments run in the current process; unsupported expressions and direct-property bindings remain read-only. MultiBinding supports OneWay and OneTime. Source links require available source files; runtime assignment links are best-effort candidates. See <a href="#property-editors">Property editors</a>.</li>
 <li>The DevTools window runs on the desktop. A phone app is inspected from a desktop window over <a href="#phone">Connect</a>, and by an agent over the <a href="#mcpmobile">MCP endpoint</a>; browser targets are not supported.</li>
 <li>DevTools brings its own theme — the application's theme, or its absence, does not matter.</li>
@@ -1279,13 +1363,87 @@ uk: {
     get: 'Почати', stories: 'Подивитися в дії', copy: 'копіювати',
   },
   video: { h: 'Подивіться в дії', sub: 'Реальний робочий процес: вибір, редагування, трасування, події — п’ятдесят секунд від F12 до виправлення.' },
-  wn: { h: "Що нового у 12.1.11", docs: 'Документація →', notes: 'Історія версій →' },
+  wn: { h: "Що нового у 12.1.12", docs: 'Документація →', notes: 'Історія версій →' },
   video2: { h: 'Розумне дерево за 40 секунд', sub: 'Вибір елемента, розкриття прихованих рівнів по одному, точне відкриття згорток, приховування зайвого, scope і пошук — один безперервний сценарій.' },
   video3: { h: 'Трекінг значень за 45 секунд', sub: 'Відстежуйте одну властивість по всьому дереву: кольори за значенням, жива легенда, згортання до змін і закріплені рядки — один безперервний сценарій.' },
   stories: {
-    h: 'Історії', wn: 'editors',
+    h: 'Історії', wn: 'activity',
     lead: 'Кожна велика можливість — покрокова історія: гортайте, і кожна дія розгортається саме так, як на екрані — у вашому темпі, без перемотування.',
     list: [
+      {
+        "key": "activity",
+        "h": "Дослідіть сплеск активності",
+        "sub": "Знайдіть сплеск на таймлайні та простежте шлях окремої події в застосунку.",
+        "steps": [
+          {
+            "t": "Дослідіть сплеск активності",
+            "d": "Знайдіть сплеск на таймлайні та простежте шлях окремої події в застосунку.",
+            "newsTitle": "Що нового у 12.1.12",
+            "news": [
+              {
+                "k": "Активність у часі",
+                "d": "Натисніть стовпчик або виділіть часовий діапазон на графіку."
+              },
+              {
+                "k": "Кольори джерел",
+                "d": "Перегляньте кількість записів від кожного джерела в стовпчику чи діапазоні."
+              },
+              {
+                "k": "Пошук на таймлайні",
+                "d": "Поєднуйте слова з назв подій, джерел, маршрутів, обробників і стеків викликів."
+              },
+              {
+                "k": "Фільтри активності",
+                "d": "Покажіть оброблені або необроблені події чи виберіть типи записів."
+              },
+              {
+                "k": "Запис подій",
+                "d": "Вибирайте Common, All або None для зареєстрованих маршрутизованих подій."
+              },
+              {
+                "k": "Деталі події",
+                "d": "Наведіть вказівник на символ для пояснення або відкрийте рядок, щоб побачити місце обробки."
+              },
+              {
+                "k": "Журнали",
+                "d": "Час, рівень і категорія вирівняні за стовпцями, а довгі повідомлення переносяться."
+              },
+              {
+                "k": "Пізня реєстрація",
+                "d": "Повторне відкриття списку показує події, зареєстровані після запуску DevTools."
+              },
+              {
+                "k": "Вкладені події",
+                "d": "Подія всередині обробника зберігає маршрут зовнішньої події."
+              },
+              {
+                "k": "Напрямок маршруту",
+                "d": "Прямі й тунельні події тепер мають правильні позначки."
+              }
+            ]
+          },
+          {
+            "img": "story/u06.png",
+            "t": "Оберіть події для запису",
+            "d": "Додайте елемент до спостереження й відкрийте Capture events. Common вибирає типові дії. All охоплює й часті події, зокрема рух вказівника. Після реєстрації нових подій відкрийте список ще раз."
+          },
+          {
+            "img": "story/u02.png",
+            "t": "Як читати графік",
+            "d": "Висота стовпчика показує кількість записів за інтервал після фільтрації. Кольори сегментів відповідають позначкам Origin. Наведіть вказівник, щоб побачити кількість за джерелами."
+          },
+          {
+            "img": "story/u07.png",
+            "t": "Виділіть перший сплеск",
+            "d": "Протягніть вказівник по першій групі стовпчиків. Залишаться чотири рядки, зокрема попередження прив’язки та клік. Clear range зберігає пошук і фільтри активності."
+          },
+          {
+            "img": "story/u05.png",
+            "t": "Простежте клік",
+            "d": "Відкрийте Button.Click, щоб побачити джерело, маршрут і обробники. Позначка вказує, де подія отримала стан Handled."
+          }
+        ]
+      },
       { key: 'editors', h: "Редактори властивостей", sub: "Бачте значення, змінюйте градієнт і перевіряйте прив’язку.",
         steps: [
           { t: "Редактори властивостей", d: "Бачте значення, змінюйте градієнт і перевіряйте прив’язку.", newsTitle: "Що нового у 12.1.11", news: [{"k":"Перегляд кольорів","d":"суцільні кольори й градієнти показано на шаховому тлі прозорості, з контрастним hex для суцільних кольорів."},{"k":"Редактор градієнта","d":"перетягуйте кінці й стопи лінійного градієнта, обертайте напрямок, редагуйте геометрію пензля та копіюйте XAML."},{"k":"Редактор прив’язок","d":"стежте за живими значеннями на діаграмі з доповненням властивостей, конвертерами, помилками й перевіркою зворотного потоку."},{"k":"MultiBinding","d":"групуйте входи за екземпляром джерела й відкривайте окрему діаграму кожної прив’язки з власним конвертером, форматом, null і fallback."},{"k":"Вибір конвертера","d":"вибирайте конвертери застосунку, ресурсів і Avalonia відповідно до інтерфейсу для одного або кількох значень."},{"k":"Редактор Thickness","d":"редагуйте чотири сторони навколо прямокутника вмісту; Enter переходить до наступного поля."},{"k":"Посилання на джерело","d":"відкривайте XAML-атрибути, елементи властивостей і розпізнані присвоєння в коді спільною синьою кнопкою редактора."},{"k":"Перегляд десктопа","d":"спочатку прихований до вибору; перегляд телефона залишається видимим за замовчуванням."},{"k":"Позначки прив’язок","d":"прямі XAML-значення більше не позначаються прив’язками, а тимчасові зміни прив’язок — анімаціями."},{"k":"Експерименти з прив’язками","d":"захищайте джерело початкової прив’язки від значень експерименту та відновлюйте зворотні оновлення після скидання."},{"k":"Виявлення попапів","d":"знаходьте вже відкриті попапи у версіях Avalonia, що надають їхні списки."}] },
@@ -1679,7 +1837,7 @@ uk: {
       { i: '🧩', t: 'Стилі та фрейми значень', d: 'Усі застосовані стилі, тема і локальні значення з сеттерами, пріоритетом та станом активності. Редагування — як живі локальні перевизначення.' },
       { i: '🧊', t: '3D-вигляд шарами', d: 'Ваше вікно як текстуровані шари у 3D — обертайте, масштабуйте, клікайте для вибору. Візуальне, згорнуте або логічне дерево.' },
       { i: '🔗', t: 'Перехід до коду', d: 'file:line для елементів, стилів, біндінгів і в’ю-моделей. Підсвічені фрагменти XAML/C# — а посилання відкривають ваш власний IDE: Rider, VS Code чи Visual Studio, на будь-якій ОС.' },
-      { i: '⏱', t: 'Таймлайн', d: 'Routed-події, зміни властивостей, сповіщення VM і зміни фокуса в одній хронологічній стрічці за вашим списком спостереження. Причинні зв’язки з’єднують сповіщення з оновленням від біндінга; кожен запис відкриває повні деталі.' },
+      { i: '⏱', t: 'Таймлайн', d: "Знайдіть джерело чи обробник і виділіть діапазон на кольоровому графіку, щоб побачити події під час сплеску." },
     { i: '🕰', t: 'Захоплення причини', d: 'Кожна записана зміна несе стек викликів, що її спричинив, обрізаний до ваших власних кадрів. Відтворіть один раз і прочитайте всіх винуватців по черзі, кожен кадр веде до джерела — без брейкпойнта на кожне влучання. Break next ескалює до дебагера рівно на одну зміну.' },
     { i: '📈', t: 'Смуга Perf', d: 'Повільні кадри й проходи layout потрапляють у ту саму стрічку, що й усе інше, тож затримку видно поруч із тим, що робив застосунок. Повільне міряється проти бюджету, який ваш дисплей насправді витримує, а не проти середнього.' },
     { i: '🤖', t: 'Дати агентові подивитись (MCP)', d: 'Ендпойнт Model Context Protocol на локальному інтерфейсі, вимкнений, доки не попросять, і лише для читання, доки ви не скажете інакше: двадцять дев’ять інструментів дають агентові дерево, властивості, стилі, layout, ресурси, проблеми, таймлайн, логи і скріншоти запущеного застосунку — а за окремим перемикачем ще й змогу клікати та друкувати в ньому.' },
@@ -2016,12 +2174,19 @@ options.ApplyLanguage = culture =&gt; Strings.Reload(culture);
 <p>Значення читаються при відкритті картки, інстанси утримуються слабкими посиланнями — інспекція не подовжує життя ваших об’єктів.</p>` },
       { id: 'timeline', t: 'Таймлайн', html: `<p>Вкладка <b>Timeline</b> зводить routed-події, зміни властивостей, сповіщення в’ю-моделей, зміни фокуса й помилки біндінгів в одну хронологічну стрічку — «слайдер посунувся, VM сповістила, біндінг записав значення» читається трьома сусідніми рядками, а не трьома окремими інструментами.</p>
 <h3>Крок 1. Зберіть список спостереження</h3>
-<p>Нічого не записується, поки список порожній. Додавайте звідусіль:</p>
+<p>Додайте елемент для запису змін його властивостей і подій у піддереві. Зміни фокуса й діагностика прив’язок доступні й без списку спостереження.</p>
 <ol class="steps"><li>Правий клік по елементу дерева → <b>Observe in Timeline</b> (або <b>Observe DataContext</b>).</li>
-<li>Або кнопка <b>＋ whole window</b> — спостерігати все одразу.</li>
+<li>Виберіть <b>＋ whole app</b> або <b>＋ whole window</b>, щоб розширити спостереження.</li>
 <li>Або 👁 на в’ю-моделі в будь-якій картці інспектора.</li></ol>
 <h3>Крок 2. Читайте стрічку</h3>
-<div class="shot"><img src="assets/img/docs/tl-feed.png" alt="Стрічка таймлайна: чипи спостереження, перемикачі смуг і переплетені рядки подій, змін та сповіщень"><span class="cap">Чипи Watching згори, перемикачі смуг на панелі, тихі проміжки згорнуто в позначки ⋯ +N s.</span></div>
+<div class="shot"><img src="assets/img/docs/tl-feed.png" alt="Як читати графік"><span class="cap">Висота стовпчика показує кількість записів за інтервал після фільтрації. Кольори сегментів відповідають позначкам Origin. Наведіть вказівник, щоб побачити кількість за джерелами.</span></div>
+<h4>Оберіть події для запису</h4>
+<p>Додайте елемент до спостереження й відкрийте Capture events. Common вибирає типові дії. All охоплює й часті події, зокрема рух вказівника. Після реєстрації нових подій відкрийте список ще раз.</p>
+<p><b>UI</b> позначає вбудовані елементи Avalonia, <b>App</b> — типи зі збірки застосунку, <b>Custom</b> — з окремих бібліотек. <b>VM</b> означає сповіщення про властивості, <b>System</b> — фокус, діагностику прив’язок і продуктивність, <b>Agent</b> — введення від агента. Кнопка з обробником застосунку зберігає позначку UI.</p>
+<h4>Знайдіть подію</h4>
+<p>У меню <b>All activity</b> виберіть <b>Events only</b>, <b>Handled events</b>, <b>Unhandled events</b> або окремі типи. Кожне слово має збігатися з якимось полем запису. Спробуйте <b>UI click</b>, <b>VM throttle</b> чи назву обробника. Пошук охоплює елементи маршруту, тип аргументів і записані стеки викликів. Escape у полі пошуку очищає текст.</p>
+<p>Натисніть стовпчик або виділіть діапазон у будь-якому напрямку. Межі часу не зсуваються з появою записів. <b>Clear range</b> знімає часовий фільтр, а <b>Reset</b> скидає всі фільтри перегляду без зміни запису. Наведіть вказівник на символ для пояснення.</p>
+<div class="shot"><img src="assets/img/docs/tl-range.png" alt="Виділіть перший сплеск"><span class="cap">Протягніть вказівник по першій групі стовпчиків. Залишаться чотири рядки, зокрема попередження прив’язки та клік. Clear range зберігає пошук і фільтри активності.</span></div>
 <ul><li><b>⚡ Події</b> — routed-події з реєстру (пресет Common вмикається автоматично), джерело яких лежить у піддереві спостережуваного елемента.</li>
 <li><b>◆ Зміни властивостей</b> — styled-, attached- і direct-властивості спостережуваних елементів: old → new, пріоритет і позначка <em>⇠ binding</em>, якщо значення дав біндінг. «Шумні» властивості (Bounds, IsPointerOver, …) приховані, поки не ввімкнено "Noisy".</li>
 <li><b>↻ Сповіщення</b> — <code>INotifyPropertyChanged</code> від спостережуваних в’ю-моделей, зі свіжим значенням.</li>
@@ -2110,11 +2275,11 @@ options.ApplyLanguage = culture =&gt; Strings.Reload(culture);
 <h3>3D</h3><ul><li>3D-вигляд шарами з текстурами з живого знімка. Тягніть для обертання, колесо — масштаб, клік — вибір у дереві.</li>
 <li>Деталізація: <em>Visual · merged</em> (обгортки згорнуто), <em>Visual · all</em> або <em>Logical</em>. «Reset view» повертає камеру.</li><li><b>Own paint</b> текстурує кожну картку лише тими пікселями, яких не закриває жодна картка попереду, тож батько перестає повторювати картинку своїх дітей; <b>Depth</b> розсуває стос, <b>Opacity</b> гасить його дальній кінець.</li></ul>
 <div class="shot"><img src="assets/img/docs/view-3d.png" alt="Пошаровий 3D-вигляд візуальних шарів вікна"><span class="cap">158 шар живого вікна, з обертанням — клік по будь-якій картці вибирає її в дереві.</span></div>
-<h3>Timeline</h3><ul><li>Події, зміни властивостей, сповіщення VM, зміни фокуса й помилки біндінгів в одній стрічці за вашим списком спостереження — з причинними зв’язками, розбором біндінгів та інспектором інстансів. Див. <a href="#timeline">Таймлайн</a>.</li>
+<h3>Timeline</h3><ul><li>Знайдіть джерело чи обробник і виділіть діапазон на кольоровому графіку, щоб побачити події під час сплеску.</li><li>Події, зміни властивостей, сповіщення VM, зміни фокуса й помилки біндінгів в одній стрічці за вашим списком спостереження — з причинними зв’язками, розбором біндінгів та інспектором інстансів. Див. <a href="#timeline">Таймлайн</a>.</li>
 <li>Фіолетова смуга <b>⌁ Input</b> несе те, що агент зробив із застосунком — кожен клік, клавішу й драг, які він інжектував, над змінами, що з них вийшли. Див. <a href="#mcpinput">Ввід через MCP: клік, текст, перетягування</a>.</li></ul>
 <h3>Problems</h3><ul><li>Лише зламане — помилки біндінгів, error-логи — помилки перед попередженнями, кожна з причиною, посиланням reveal у дерево та повним розбором біндінгу. Scan now ловить біндінги, що впали до відкриття DevTools. Див. <a href="#problems">Панель Problems</a>.</li></ul>
 <h3>MCP Server</h3><ul><li>Є, поки ендпойнт слухає, і зникає разом із ним: що саме слухає, на якому порту й під яким іменем, той єдиний рядок, що реєструє застосунок у вашого агента, і кожен інструмент із кількістю зроблених до нього викликів — невдалі рахуються окремо. Кожен інструмент, що пише в застосунок, — ті, що клікають і вводять текст, ті, що морозять, і той, що змінює обставини, — позначено в цьому списку знаком <b>⌁</b>, тож видно, що саме агент міг зробити, не пам'ятаючи імен напам'ять. Перемикач, порт і три дозволи — на сторінці MCP у картці ⚙. Див. <a href="#mcp">Хай подивиться агент</a>.</li></ul>
-<h3>Logs</h3><ul><li>Живі логи Avalonia з Pause та фільтрами за рівнем, областю і текстом. За замовчуванням — Warning. Записи від самого DevTools відкидаються, оновлення батчаться — «зациклення» неможливе.</li>
+<h3>Logs</h3><ul><li>Час, рівень і категорію вирівняно за стовпцями. Довгі повідомлення переносяться в межах стовпця. Знизьте поріг перед відтворенням проблеми, щоб бачити менш критичні повідомлення.</li><li>Живі логи Avalonia з Pause та фільтрами за рівнем, областю і текстом. За замовчуванням — Warning. Записи від самого DevTools відкидаються, оновлення батчаться — «зациклення» неможливе.</li>
 <li><code>LogCapture.Publish</code> додає в панель події вашого застосунку — див. <a href="#applogs">Логи застосунку</a>.</li></ul>
 <h3>Session</h3><ul><li>Записує, що отримує застосунок, заморожує те, що має бути правдою, поки воно нею є, і відтворює це — у вікні в чотирьох темпах або без вікна на білд-машині. Перше розходження спиняє прогін із причиною, знімком і вибраним у дереві елементом. Див. <a href="#session">Збережи відтворення: запис, перевірка, відтворення</a>.</li></ul>
 <h3>Variants</h3><ul><li>Оберіть властивість, оберіть значення, натисніть Add — тема, масштаб тексту, розмір вікна, напрямок тексту, мова — тоді натисніть <b>Check variants</b>, і застосунок буде прочитано знову на кожному значенні зі списку, з повідомленням лише про те, що стало гірше, і поверненням усього назад. Кожна вісь каже, що вона змінює, і називає кілька своїх значень; список запам’ятовується саме для цього застосунку, а застосунок може зареєструвати власні осі.</li><li>Результат читається трьома способами — за варіантом, таблицею «варіант, проблема, елементи» або по одній проблемі за раз зі знімком на всю панель, — а <b>Save as PDF</b> виносить увесь запуск за межі вкладки, разом із зображеннями. Знахідки приєднуються до панелі Problems під <b>Variants</b>. Див. <a href="#conditions">Воно виглядає правильно лише у ваших умовах</a>.</li></ul>` },
@@ -2493,11 +2658,13 @@ this.AttachAvaDevTools(new DevToolsOptions { McpServer = true, McpAllowInput = t
     McpAllowInput        = <span class="k">true</span>,                               <span class="c">// дозволити агентові клікати, друкувати й тягнути — типово: false</span>
     McpAllowVariants   = <span class="k">true</span>,                               <span class="c">// дозволити агентові читати його в інших варіантах — типово: false</span>
 });</code></pre>
+<p>Вибирайте події й фільтруйте записи на панелі Timeline. Для цього не потрібні параметри запуску.</p>
 <p>П'ять опцій <code>Mcp*</code> описано в розділах <a href="#mcp">Дати агентові подивитись (MCP)</a>, <a href="#mcpinput">Ввід через MCP: клік, текст, перетягування</a> і <a href="#conditions">Воно виглядає правильно лише у ваших умовах</a>. Усе інше вимкнене або відсутнє, доки його не попросять, а налаштування, збережені користувачем у <a href="#settings">картці ⚙</a>, мають пріоритет над тим, що передав код.</p>` },
       { id: 'env', t: 'Змінні середовища', html: `<table>
 <tr><th>Змінна</th><th>Значення</th></tr>
 <tr><td><code>AVA_DEVTOOLS_AUTO_OPEN=1</code></td><td>Відкривати DevTools автоматично при завантаженні вікна.</td></tr>
 <tr><td><code>AVA_DEVTOOLS_TAB=3D</code></td><td>Попередньо вибрати вкладку (будь-який заголовок).</td></tr>
+<tr><td><code>AVA_DEVTOOLS_TAB=Timeline</code></td><td>Відкрити вкладку Timeline під час запуску.</td></tr>
 <tr><td><code>AVA_DEVTOOLS_EDITOR</code></td><td>Шаблон команди редактора з <code>{file}</code> / <code>{line}</code> — має пріоритет над автовизначенням IDE.</td></tr>
 <tr><td><code>AVA_DEVTOOLS_SRC_ROOT</code></td><td>Корінь сорсів, якщо автопошук не спрацював.</td></tr>
 <tr><td><code>AVA_DEVTOOLS_LOG_LEVEL=Verbose</code></td><td>Початковий рівень захоплення логів.</td></tr>
@@ -2511,6 +2678,7 @@ this.AttachAvaDevTools(new DevToolsOptions { McpServer = true, McpAllowInput = t
 </table>
 <p class="tip">П'ять змінних <code>MCP</code> — це стартовий стан, а не остаточне слово: перемикачі на сторінці MCP у <a href="#settings">картці ⚙</a> зберігаються для машини й мають перевагу над ними. Порт, який ви закрили в інструменті, лишиться закритим і наступного запуску, хоч би що експортував ваш лаунчер.</p>` },
       { id: 'limits', t: 'Обмеження', html: `<ul>
+<li>Таймлайн показує до 2 000 збігів. Старі записи можуть зникати під час запису. Список містить зареєстровані маршрутизовані події Avalonia, а не довільні події CLR. Однакові назви власника й події утворюють один пункт.</li>
 <li>Експерименти прив’язок працюють у поточному процесі; непідтримувані вирази й direct-властивості лише для читання. MultiBinding підтримує OneWay і OneTime. Посилання потребують доступних файлів; Code candidate для присвоєння під час виконання є припущенням. Див. <a href="#property-editors">Редактори властивостей</a>.</li>
 <li>Вікно DevTools працює на десктопі. Застосунок на телефоні інспектують з десктопного вікна через <a href="#phone">Connect</a>, а агент — через <a href="#mcpmobile">MCP-ендпойнт</a>; браузерні платформи не підтримуються.</li>
 <li>DevTools приносить власну тему — тема застосунку, чи її відсутність, не має значення.</li>
@@ -2545,13 +2713,87 @@ zh: {
     get: '快速上手', stories: '看实际效果', copy: '复制',
   },
   video: { h: '实际效果', sub: '真实的工作流：拾取、编辑、溯源、观察事件 —— 从 F12 到修好只要五十秒。' },
-  wn: { h: "12.1.11 新特性", docs: '文档 →', notes: '版本历史 →' },
+  wn: { h: "12.1.12 新特性", docs: '文档 →', notes: '版本历史 →' },
   video2: { h: '智能树，40 秒看懂', sub: '拾取、逐层展开隐藏级别、精确打开折叠、隐藏噪音、Scope 与搜索 —— 一个连贯的工作流。' },
   video3: { h: '值追踪，45 秒看懂', sub: '在整棵树上追踪一个属性：按值着色、实时图例、折叠到变化处、置顶属性行 —— 一个连贯的工作流。' },
   stories: {
-    h: '功能演示', wn: 'editors',
+    h: '功能演示', wn: 'activity',
     lead: '每个主要功能都是一段循序渐进的图解演示：滚动页面，每个动作都按屏幕上真实发生的顺序展开 —— 节奏由你掌握，无需拖动视频。',
     list: [
+      {
+        "key": "activity",
+        "h": "分析活动峰值",
+        "sub": "在时间线上找到活动高峰，追踪单个事件在应用中的传递过程。",
+        "steps": [
+          {
+            "t": "分析活动峰值",
+            "d": "在时间线上找到活动高峰，追踪单个事件在应用中的传递过程。",
+            "newsTitle": "12.1.12 新特性",
+            "news": [
+              {
+                "k": "活动分布",
+                "d": "单击柱条或拖动选择时间范围。"
+              },
+              {
+                "k": "来源配色",
+                "d": "查看单个柱条或选区内各来源的记录数。"
+              },
+              {
+                "k": "时间线搜索",
+                "d": "组合搜索事件名、来源、路由、处理程序和调用栈中的关键词。"
+              },
+              {
+                "k": "活动筛选",
+                "d": "只看已处理或未处理的事件，也可以单独选择活动类型。"
+              },
+              {
+                "k": "事件采集",
+                "d": "通过 Common、All 或 None 选择已注册的路由事件。"
+              },
+              {
+                "k": "事件详情",
+                "d": "悬停查看图标含义，打开记录查看事件在何处被处理。"
+              },
+              {
+                "k": "日志",
+                "d": "时间、级别和类别按列对齐，长消息自动换行。"
+              },
+              {
+                "k": "延迟注册",
+                "d": "重新打开事件选择器，即可看到启动 DevTools 后注册的事件。"
+              },
+              {
+                "k": "嵌套事件",
+                "d": "处理程序触发其他事件时，外层事件的路由仍然完整。"
+              },
+              {
+                "k": "路由方向",
+                "d": "直接事件与仅隧道事件现在会显示正确的方向。"
+              }
+            ]
+          },
+          {
+            "img": "story/u06.png",
+            "t": "选择要采集的事件",
+            "d": "观察控件后，打开 Capture events。Common 选择常见操作，All 还会采集指针移动等高频事件。注册新事件后，重新打开选择器即可看到它们。"
+          },
+          {
+            "img": "story/u02.png",
+            "t": "读懂柱状图",
+            "d": "柱高表示该时间段内符合筛选条件的记录数。色块与 Origin 标签颜色一致。悬停即可查看各来源的数量。"
+          },
+          {
+            "img": "story/u07.png",
+            "t": "选中第一组活动",
+            "d": "拖过第一组柱条，列表中只剩四条记录，包括一条绑定警告和一次点击。Clear range 会保留搜索和活动筛选条件。"
+          },
+          {
+            "img": "story/u05.png",
+            "t": "追踪点击事件",
+            "d": "打开 Button.Click 查看来源、路由及处理程序。标记指出事件在哪个节点被设为已处理。"
+          }
+        ]
+      },
       { key: 'editors', h: "属性编辑器", sub: "看清属性值，调整渐变，检查绑定。",
         steps: [
           { t: "属性编辑器", d: "看清属性值，调整渐变，检查绑定。", newsTitle: "12.1.11 新特性", news: [{"k":"颜色预览","d":"在透明棋盘格上显示纯色和渐变，纯色使用对比清晰的十六进制标签。"},{"k":"渐变编辑器","d":"拖动线性渐变端点和色标、旋转方向、编辑画刷几何，并复制为 XAML。"},{"k":"绑定编辑器","d":"通过流程图跟踪实时值，支持属性补全、转换阶段、错误详情和返回流程测试。"},{"k":"MultiBinding","d":"按源实例对输入分组，并为每个子绑定打开独立流程图，编辑转换器、格式、空值和回退设置。"},{"k":"转换器选择器","d":"按单值或多值接口选择应用、资源实例和 Avalonia 标准转换器。"},{"k":"Thickness 编辑器","d":"在内容矩形四周编辑四个边，Enter 切换到下一个输入框。"},{"k":"源代码链接","d":"使用统一的蓝色编辑器按钮打开 XAML 属性、属性元素绑定及可识别的代码赋值。"},{"k":"桌面预览","d":"默认隐藏，用户选择后显示；手机预览仍默认显示。"},{"k":"绑定标记","d":"直接 XAML 值不再误标为绑定，临时绑定编辑不再显示为动画。"},{"k":"绑定实验","d":"阻止实验值写入原绑定的数据源，并在重置后恢复反向更新。"},{"k":"弹窗发现","d":"在提供已打开弹窗列表的 Avalonia 版本上，发现此前已打开的弹窗。"}] },
@@ -2945,7 +3187,7 @@ zh: {
       { i: '🧩', t: '样式与值帧', d: '所有生效的样式、主题与本地值，含 setter、优先级和激活状态。编辑即作为实时本地覆盖生效。' },
       { i: '🧊', t: '3D 分层视图', d: '把窗口展开为带纹理的 3D 图层 —— 旋转、缩放、点击选中。支持可视化、合并或逻辑树粒度。' },
       { i: '🔗', t: '跳转到源码', d: '元素、样式、绑定与 ViewModel 的 file:line。语法高亮的 XAML/C# 预览 —— 链接在你自己的 IDE 里打开：Rider、VS Code 或 Visual Studio，任何操作系统。' },
-      { i: '⏱', t: '时间线', d: '路由事件、属性变化、VM 通知与焦点变化汇入一条按时间排序的流，范围由你的观察列表决定。因果链接把通知与它产生的绑定更新连在一起；每条记录都可展开完整细节。' },
+      { i: '⏱', t: '时间线', d: "搜索来源和处理程序，在彩色柱状图上拖选时段，查看活动高峰期间发生的事件。" },
     { i: '🕰', t: '原因捕获', d: '每条被记录的变化都带着引发它的调用栈，并裁剪到你自己的帧。复现一次就能按顺序读完所有「凶手」，每一帧都可跳转源码 —— 不必每命中一次下一个断点。Break next 则只为一次变化升级到调试器。' },
     { i: '📈', t: 'Perf 泳道', d: '慢帧与布局过程归入与其它一切相同的信息流，于是卡顿可以放在「应用当时在做什么」旁边阅读。「慢」以你的显示器实际维持的预算衡量，而不是平均值。' },
     { i: '🤖', t: '让智能体来看（MCP）', d: '回环上的 Model Context Protocol 端点，不索取即关闭，你不点头就一直只读：二十九个工具把运行中应用的树、属性、样式、布局、资源、问题、时间线、日志与截图交给编码智能体 —— 再加上一道自己的开关之后，在里面点击和输入的能力。' },
@@ -3282,12 +3524,19 @@ options.ApplyLanguage = culture =&gt; Strings.Reload(culture);
 <p>值在卡片打开时读取，实例以弱引用持有 —— 检查不会延长你对象的生命周期。</p>` },
       { id: 'timeline', t: '时间线', html: `<p><b>Timeline</b> 选项卡把路由事件、属性变化、ViewModel 通知、焦点变化与绑定错误交织成一条按时间排序的流 —— 「滑块动了、VM 通知了、绑定写入了值」读起来是三条相邻的行，而不是三个各自为政的工具。</p>
 <h3>第 1 步：建立观察列表</h3>
-<p>观察列表为空时不记录任何内容。随处都能添加：</p>
+<p>观察元素即可记录其属性变化和子树中的路由事件。即使观察列表为空，也能看到焦点变化和绑定诊断。</p>
 <ol class="steps"><li>在树中右键元素 → <b>Observe in Timeline</b>（或 <b>Observe DataContext</b>）。</li>
-<li>或点 <b>＋ whole window</b>，一次观察整个窗口。</li>
+<li>选择 <b>＋ whole app</b> 或 <b>＋ whole window</b> 扩大观察范围。</li>
 <li>或在任意检查器卡片中点 👁。</li></ol>
 <h3>第 2 步：读这条流</h3>
-<div class="shot"><img src="assets/img/docs/tl-feed.png" alt="时间线流：观察芯片、泳道开关，事件、变化与通知交织的行"><span class="cap">Watching 芯片在上，泳道开关在工具栏，安静时段折叠为 ⋯ +N s 标记。</span></div>
+<div class="shot"><img src="assets/img/docs/tl-feed.png" alt="读懂柱状图"><span class="cap">柱高表示该时间段内符合筛选条件的记录数。色块与 Origin 标签颜色一致。悬停即可查看各来源的数量。</span></div>
+<h4>选择要采集的事件</h4>
+<p>观察控件后，打开 Capture events。Common 选择常见操作，All 还会采集指针移动等高频事件。注册新事件后，重新打开选择器即可看到它们。</p>
+<p><b>UI</b> 表示 Avalonia 内置元素，<b>App</b> 表示应用程序集定义的类型，<b>Custom</b> 表示独立控件库中的类型。<b>VM</b> 表示属性通知，<b>System</b> 包括焦点、绑定诊断和性能记录，<b>Agent</b> 表示智能体注入的输入。内置按钮即使调用应用编写的处理程序，仍标为 UI。</p>
+<h4>查找事件</h4>
+<p>打开 <b>All activity</b>，选择 <b>Events only</b>、<b>Handled events</b>、<b>Unhandled events</b> 或单独勾选活动类型。每个关键词都要匹配同一条记录，字段可以不同。试试 <b>UI click</b>、<b>VM throttle</b> 或处理程序名称。搜索范围包括路由节点、参数类型和已记录的调用栈。在搜索框中按 Escape 可清空文字。</p>
+<p>单击柱条或向任意方向拖动。新增记录不会改变所选时间范围。<b>Clear range</b> 只清除时间筛选，<b>Reset</b> 清除所有显示筛选条件，采集设置保持不变。悬停查看图标含义。</p>
+<div class="shot"><img src="assets/img/docs/tl-range.png" alt="选中第一组活动"><span class="cap">拖过第一组柱条，列表中只剩四条记录，包括一条绑定警告和一次点击。Clear range 会保留搜索和活动筛选条件。</span></div>
 <ul><li><b>⚡ 事件</b> —— 从注册表中挑选的路由事件（Common 预设自动启用），来源位于被观察元素的子树内。</li>
 <li><b>◆ 属性变化</b> —— 被观察元素的 styled / attached / direct 属性：old → new、优先级，值来自绑定时标注 <em>⇠ binding</em>。高频属性（Bounds、IsPointerOver 等）默认隐藏，除非勾选 "Noisy"。</li>
 <li><b>↻ 通知</b> —— 被观察 ViewModel 的 <code>INotifyPropertyChanged</code>，附带最新值。</li>
@@ -3376,11 +3625,11 @@ options.ApplyLanguage = culture =&gt; Strings.Reload(culture);
 <h3>3D</h3><ul><li>基于实时快照纹理的 3D 分层视图。拖动旋转、滚轮缩放、点击图层即在树中选中。</li>
 <li>粒度：<em>Visual · merged</em>（折叠包装层）、<em>Visual · all</em> 或 <em>Logical</em>。"Reset view" 复位相机。</li><li><b>Own paint</b> 只用前面没有任何图层遮住的那些像素给每张卡片贴图，于是父元素不再重复画它孩子的画面；<b>Depth</b> 撑开整叠，<b>Opacity</b> 让远端淡下去。</li></ul>
 <div class="shot"><img src="assets/img/docs/view-3d.png" alt="窗口可视图层的 3D 分层视图"><span class="cap">实时窗口的 158 个图层，可旋转 —— 点击任意图层即在树中选中。</span></div>
-<h3>Timeline（时间线）</h3><ul><li>事件、属性变化、VM 通知、焦点变化与绑定错误汇入一条流，范围由观察列表决定 —— 带因果链接、绑定逐步展开与实例检查器。见<a href="#timeline">时间线</a>。</li>
+<h3>Timeline（时间线）</h3><ul><li>搜索来源和处理程序，在彩色柱状图上拖选时段，查看活动高峰期间发生的事件。</li><li>事件、属性变化、VM 通知、焦点变化与绑定错误汇入一条流，范围由观察列表决定 —— 带因果链接、绑定逐步展开与实例检查器。见<a href="#timeline">时间线</a>。</li>
 <li>紫色的 <b>⌁ Input</b> 泳道装着智能体对应用做过的事 —— 它注入的每一次点击、按键和拖动，就排在这些操作引起的变化上方。见<a href="#mcpinput">MCP 输入：点击、键入、拖动</a>。</li></ul>
 <h3>Problems（问题）</h3><ul><li>只列坏掉的 —— 绑定失败、error 日志 —— 错误在警告之前，每条带原因、树内 reveal 链接与完整绑定链。Scan now 抓住在 DevTools 打开前就失败的绑定。见 <a href="#problems">Problems 面板</a>。</li></ul>
 <h3>MCP Server</h3><ul><li>端点在听的时候才有这个选项卡，停了就随之消失：在听什么、用哪个端口、以什么名字，把本应用注册给智能体的那一行命令，以及每个工具各自被调用了多少次 —— 失败的另算。凡是会写入应用的工具 —— 点击键入的、冻结的、以及改变环境的那一个 —— 在列表里都标着 <b>⌁</b>，因此不必把名字背下来，也能看清智能体可能做过什么。启停开关、端口和三道许可都在 ⚙ 卡片的 MCP 页。见 <a href="#mcp">让智能体看看</a>。</li></ul>
-<h3>Logs（日志）</h3><ul><li>实时 Avalonia 日志，支持暂停、级别、区域与文本过滤。默认捕获 Warning 及以上。工具自身产生的日志会被丢弃、UI 批量刷新 —— 不会出现反馈循环卡死。</li>
+<h3>Logs（日志）</h3><ul><li>时间、级别和类别按列对齐，长消息在消息列内换行。若要查看较低级别的消息，请在重现问题前调低采集阈值。</li><li>实时 Avalonia 日志，支持暂停、级别、区域与文本过滤。默认捕获 Warning 及以上。工具自身产生的日志会被丢弃、UI 批量刷新 —— 不会出现反馈循环卡死。</li>
 <li><code>LogCapture.Publish</code> 把应用自己的事件送进此面板 —— 见<a href="#applogs">应用日志接入</a>。</li></ul>
 <h3>Session</h3><ul><li>记录应用收到的东西，趁"该成立的"还成立时把它冻住，然后重放 —— 在窗口里有四种节奏，或在构建机上无窗口运行。第一处分岔会停下整次运行，给出原因、截图，并在树里选中该元素。见<a href="#session">把复现留下来：录制、检查、重放</a>。</li></ul>
 <h3>Variants</h3><ul><li>挑一个属性，挑一个值，按 Add —— 主题、文字缩放、窗口尺寸、文字方向、语言 —— 然后按 <b>Check variants</b>，应用就会在清单上的每一个值下被重新读一遍，只报变差的部分，并把一切放回原样。每条轴都会说明自己改变什么，并列出它的几个值；清单记在这个应用名下，应用也可以注册自己的轴。</li><li>结果有三种读法 —— 按变体、按「变体 / 问题 / 元素」的表格，或者一次一个问题、截图填满面板 —— 而 <b>Save as PDF</b> 把整次运行连同图片一起带出选项卡。发现会并入 Problems 面板的 <b>Variants</b> 类别。见<a href="#conditions">它只在你的条件下才好看</a>。</li></ul>` },
@@ -3759,11 +4008,13 @@ this.AttachAvaDevTools(new DevToolsOptions { McpServer = true, McpAllowInput = t
     McpAllowInput        = <span class="k">true</span>,                               <span class="c">// 允许智能体点击、输入和拖动 —— 默认 false</span>
     McpAllowVariants   = <span class="k">true</span>,                               <span class="c">// 允许智能体在其他变体下读它 —— 默认 false</span>
 });</code></pre>
+<p>在 Timeline 工具栏选择事件并筛选记录，无需设置启动选项。</p>
 <p>五个 <code>Mcp*</code> 选项详见 <a href="#mcp">让智能体来看（MCP）</a>、<a href="#mcpinput">MCP 输入：点击、键入、拖动</a>与<a href="#conditions">它只在你的条件下才好看</a>。其余一切不索取即关闭或不存在；用户在 <a href="#settings">⚙ 设置卡</a>里保存的选择优先于代码传入的值。</p>` },
       { id: 'env', t: '环境变量', html: `<table>
 <tr><th>变量</th><th>含义</th></tr>
 <tr><td><code>AVA_DEVTOOLS_AUTO_OPEN=1</code></td><td>窗口加载时自动打开 DevTools。</td></tr>
 <tr><td><code>AVA_DEVTOOLS_TAB=3D</code></td><td>打开时预选某个选项卡（任意标签名）。</td></tr>
+<tr><td><code>AVA_DEVTOOLS_TAB=Timeline</code></td><td>启动时直接打开 Timeline 选项卡。</td></tr>
 <tr><td><code>AVA_DEVTOOLS_EDITOR</code></td><td>编辑器命令模板，支持 <code>{file}</code> / <code>{line}</code> —— 优先于 IDE 自动检测。</td></tr>
 <tr><td><code>AVA_DEVTOOLS_SRC_ROOT</code></td><td>自动探测失败时的源码根目录。</td></tr>
 <tr><td><code>AVA_DEVTOOLS_LOG_LEVEL=Verbose</code></td><td>日志捕获的初始级别。</td></tr>
@@ -3777,6 +4028,7 @@ this.AttachAvaDevTools(new DevToolsOptions { McpServer = true, McpAllowInput = t
 </table>
 <p class="tip">这五个 <code>MCP</code> 变量只是起始状态，不是最终决定：<a href="#settings">⚙ 卡片</a> MCP 页里的开关按机器保存，并且优先于它们。你在工具里关掉的端口，下次启动依然是关的，无论启动脚本导出了什么。</p>` },
       { id: 'limits', t: '限制', html: `<ul>
+<li>时间线最多显示 2,000 条匹配记录。持续采集时，较早的记录可能被移出缓冲区。选择器只列出已注册的 Avalonia 路由事件，不包括普通 CLR 事件。所有者名和事件名均相同的事件共用一个选项。</li>
 <li>绑定实验在当前进程中运行；不支持的表达式和 direct 属性绑定只读。MultiBinding 支持 OneWay 和 OneTime。源链接需要可用源文件；运行时赋值的 Code candidate 为尽力匹配。见<a href="#property-editors">属性编辑器</a>。</li>
 <li>DevTools 窗口运行在桌面端。手机应用通过 <a href="#phone">Connect</a> 从桌面窗口检查，智能体则通过 <a href="#mcpmobile">MCP 端点</a>；不支持浏览器平台。</li>
 <li>DevTools 自带主题 —— 应用用什么主题、甚至没有主题，都不影响它。</li>
