@@ -34,41 +34,13 @@
   <div class="install"><span>dotnet add package AvaDevTools</span><button onclick="copyInstall(this)" data-i18n="hero.copy">copy</button></div>
   <div class="cta">
     <a class="btn primary" href="docs.html" data-i18n="hero.get">Get started</a>
-    <a class="btn ghost" href="#stories" data-i18n="hero.stories">See it in action</a>
+    <a class="btn ghost" href="#whats-new" data-i18n="wn.h">What’s New</a>
   </div>
 </div></div>
 
 <section id="whats-new" class="demo">
-  <div class="story-track" id="wn-story"></div>
+  <div id="release-overview"></div>
 </section>
-
-<section id="stories">
-  <div class="wrap stories-head">
-    <h2 class="sec" data-i18n="stories.h">Stories</h2>
-    <p class="sub" data-i18n="stories.lead"></p>
-  </div>
-  <div id="stories-body"></div>
-</section>
-
-<section id="tour"><div class="wrap" id="tour-blocks"></div></section>
-
-<section id="features"><div class="wrap">
-  <h2 class="sec" data-i18n="feat.h"></h2>
-  <p class="sub" data-i18n="feat.sub"></p>
-  <div class="grid" id="features-grid"></div>
-</div></section>
-
-<section><div class="wrap">
-  <h2 class="sec" data-i18n="quick.h"></h2>
-  <p class="sub" data-i18n="quick.sub"></p>
-<pre><code><span class="k">public override void</span> Initialize()
-{
-    AvaloniaXamlLoader.Load(<span class="k">this</span>);
-<span class="c">#if DEBUG</span>
-    <span class="k">this</span>.AttachAvaDevTools();   <span class="c">// press F12 in any window</span>
-<span class="c">#endif</span>
-}</code></pre>
-</div></section>
 
 <footer><div class="wrap">
   <span>© 2026 Pavel Zheltiakov</span>

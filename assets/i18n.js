@@ -21,6 +21,8 @@ en: {
     list: [
       {
         "key": "activity",
+        "groups": ["New features", "Improvements", "Fixes"],
+        "close": "Close",
         "h": "Trace a burst of activity",
         "sub": "Find a burst of activity on the Timeline and follow a single event through your app.",
         "steps": [
@@ -1372,6 +1374,8 @@ uk: {
     list: [
       {
         "key": "activity",
+        "groups": ["Нові можливості", "Покращення", "Виправлення"],
+        "close": "Закрити",
         "h": "Дослідіть сплеск активності",
         "sub": "Знайдіть сплеск на таймлайні та простежте шлях окремої події в застосунку.",
         "steps": [
@@ -2722,6 +2726,8 @@ zh: {
     list: [
       {
         "key": "activity",
+        "groups": ["新功能", "改进", "修复"],
+        "close": "关闭",
         "h": "分析活动峰值",
         "sub": "在时间线上找到活动高峰，追踪单个事件在应用中的传递过程。",
         "steps": [

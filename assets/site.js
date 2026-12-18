@@ -12,12 +12,6 @@ function esc(s) {
   return (s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 }
 
-// Story prose is ours and carries the few inline tags a sentence needs — bold for a name on
-// screen, italics for stress. Those come through; everything else is escaped as before.
-function inline(s) {
-  return esc(s).replace(/&lt;(\/?)(b|i|em)&gt;/g, '<$1$2>').replace(/&amp;#39;/g, '&#39;');
-}
-
 // --- i18n engine -------------------------------------------------------------
 // One HTML per page; all strings come from assets/i18n.js (window.I18N).
 // Language: ?lang= param > localStorage > browser language. Switching is instant.
@@ -64,7 +58,10 @@ function applyLang(lang) {
   const lb = document.querySelector('.langs-btn');
   if (lb) lb.textContent = ({ en: 'EN', uk: 'УК', zh: '中文' })[lang] || lang.toUpperCase();
 
-  if (page === 'home') { try { buildHomeStories(R); } catch (e) {} buildTour(R); buildFeatures(R); }
+  if (page === 'home') {
+    const release = R.stories.list.find(story => story.key === R.stories.wn);
+    renderActivityOverview(document.getElementById('release-overview'), release, R.wn);
+  }
   if (page === 'docs') buildDocs(R);
   if (page === 'releases') {
     const el = document.getElementById('rel');
@@ -72,151 +69,47 @@ function applyLang(lang) {
   }
 }
 
-// The stacked tour covers the tabs that have no story of their own —
-// stories carry the features that do.
-function buildTour(R) {
-  const host = document.getElementById('tour-blocks');
-  if (!host) return;
-  host.innerHTML = R.tour.map((b, i) =>
-    '<div class="tour-block' + (i % 2 ? ' rev' : '') + (i === 0 ? ' first' : '') + '">' +
-    '<div class="shot"><img src="assets/img/' + b.img + '" alt="' + esc(b.t) + '" loading="lazy"></div>' +
-    '<div><h3>' + esc(b.t) + '</h3><p>' + esc(b.lead) + '</p><ul>' +
-    b.pts.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul></div></div>').join('');
-}
-
-// JetBrains-style scrollytelling: sticky panel, text fades per scroll step,
-// screenshots crossfade in sync, a vertical timeline fills. Any number of
-// tracks per page; narrow screens / reduced motion get a flat stacked list
-// instead (the home page hides its track and lets the tour cover the content).
-function storyWide() {
-  return window.matchMedia('(min-width: 960px)').matches
-      && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
-function initStoryEngine(rebuild) {
-  window.__storyTracks = [];
-  window.__storyRebuild = rebuild;
-  if (window.__storyBound) return;
-  window.__storyBound = true;
-  window.addEventListener('scroll', updateStoryTracks, { passive: true });
-  let tmr;
-  window.addEventListener('resize', () => {
-    clearTimeout(tmr);
-    tmr = setTimeout(() => window.__storyRebuild && window.__storyRebuild(), 150);
+// Crop only the thumbnails so the enlarged view retains the surrounding UI.
+function renderActivityOverview(host, story, links) {
+  const [intro, , chart, range, detail] = story.steps;
+  const shots = [chart, range, detail];
+  const groups = [intro.news.slice(0, 4), intro.news.slice(4, 7), intro.news.slice(7)];
+  host.innerHTML = `
+    <div class="release-preview">
+      <h2>${esc(intro.newsTitle)}</h2>
+      <h3>${esc(story.h)}</h3>
+      <p>${esc(story.sub)}</p>
+      <div class="release-gallery">
+        ${shots.map((shot, i) => `
+          <button type="button" aria-haspopup="dialog">
+            <span class="release-crop"><img src="assets/img/${esc(shot.img)}" alt="" loading="lazy"></span>
+            <span class="release-caption"><b>0${i + 1}</b>${esc(shot.t)}<span aria-hidden="true">⤢</span></span>
+          </button>`).join('')}
+      </div>
+      <div class="release-links"><a href="docs.html#timeline">${esc(links.docs)}</a>
+        <a href="releases.html">${esc(links.notes)}</a></div>
+    </div>
+    <div class="release-changes">
+      ${groups.map((items, i) => `
+        <h3>${esc(story.groups[i])}</h3>
+        <ul>${items.map(item => `<li><strong>${esc(item.k)}</strong> — ${esc(item.d)}</li>`).join('')}</ul>`).join('')}
+    </div>
+    <dialog class="release-zoom" aria-labelledby="release-shot-title">
+      <form method="dialog"><h3 id="release-shot-title"></h3><button aria-label="${esc(story.close)}">×</button></form>
+      <img alt=""><p></p>
+    </dialog>`;
+  const dialog = host.querySelector('dialog');
+  host.querySelectorAll('.release-gallery button').forEach((button, i) => {
+    button.onclick = () => {
+      const shot = shots[i];
+      dialog.querySelector('h3').textContent = shot.t;
+      dialog.querySelector('img').src = button.querySelector('img').src;
+      dialog.querySelector('img').alt = shot.t;
+      dialog.querySelector('p').textContent = shot.d;
+      dialog.showModal();
+    };
   });
-}
-
-// A step's visual: its screenshot, or — for the opening step of a release
-// story (b.news) — a card listing what that release added, or — for a step
-// about something headless (b.code) — the session transcript itself, which is
-// all there is to see when the caller is an agent rather than a person.
-function storyVisual(b, i) {
-  const di = i >= 0 ? ' data-i="' + i + '"' : '';
-  if (b.news) return '<div class="story-news"' + di + '>' +
-    (b.newsTitle ? '<div class="story-news-h">' + esc(b.newsTitle) + '</div>' : '') +
-    b.news.map(p => '<div class="story-new"><span>+</span><p><b>' + esc(p.k) + '</b> ' + esc(p.d) + '</p></div>').join('') +
-    '</div>';
-  if (b.code) return '<pre class="story-code"' + di + '>' + b.code.map(line =>
-    '<div' + (line.slice(0, 2) === '$ ' ? ' class="cmd"' : '') + '>' + (esc(line) || '&nbsp;') + '</div>').join('') +
-    '</pre>';
-  return '<img' + di + ' src="assets/img/' + b.img + '" alt="' + esc(b.t) + '" loading="lazy">';
-}
-
-// Optional `head`/`foot` HTML (the What's-New caption and its doc links) is
-// pinned inside the sticky panel, so both ride with the slides instead of
-// scrolling away.
-function renderStoryTrack(track, steps, flat, head, foot) {
-  if (flat) {
-    track.classList.add('flat');
-    track.style.height = '';
-    track.innerHTML = (head || '') + steps.map(b =>
-      '<div class="story-flat-step">' + storyVisual(b, -1) +
-      (b.t ? '<h3>' + esc(b.t) + '</h3>' : '') + '<p>' + inline(b.d || b.lead) + '</p>' +
-      (b.d2 ? '<p>' + inline(b.d2) + '</p>' : '') + '</div>').join('') + (foot || '');
-    return;
-  }
-  track.classList.remove('flat');
-  track.style.height = (steps.length * 85 + 15) + 'vh';
-  track.innerHTML =
-    '<div class="story-sticky' + (head ? ' with-head' : '') + '">' + (head || '') +
-    '<div class="story-bar"><span class="story-fill"></span></div><div class="story-grid">' +
-    '<div class="story-text">' + steps.map((b, i) =>
-      '<div class="story-step" data-i="' + i + '">' + (b.t ? '<h3>' + esc(b.t) + '</h3>' : '') +
-      '<p>' + inline(b.d || b.lead) + '</p>' +
-      (b.d2 ? '<p>' + inline(b.d2) + '</p>' : '') +
-      (b.pts ? '<ul>' + b.pts.map(p => '<li>' + inline(p) + '</li>').join('') + '</ul>' : '') + '</div>').join('') + '</div>' +
-    '<div class="story-shot">' + steps.map((b, i) => storyVisual(b, i)).join('') + '</div>' +
-    '</div>' + (foot || '') + '</div>';
-  window.__storyTracks.push({
-    track: track, steps: steps,
-    stepEls: [].slice.call(track.querySelectorAll('.story-step')),
-    imgEls: [].slice.call(track.querySelectorAll('.story-shot > [data-i]')),
-    fill: track.querySelector('.story-fill'),
-  });
-}
-
-function updateStoryTracks() {
-  (window.__storyTracks || []).forEach(t => {
-    const r = t.track.getBoundingClientRect();
-    const total = t.track.offsetHeight - window.innerHeight;
-    if (total <= 0) return;
-    const p = Math.min(1, Math.max(0, -r.top / total));
-    const idx = Math.min(t.steps.length - 1, Math.floor(p * t.steps.length));
-    t.stepEls.forEach(el => el.classList.toggle('on', +el.dataset.i === idx));
-    t.imgEls.forEach(el => el.classList.toggle('on', +el.dataset.i === idx));
-    if (t.fill) t.fill.style.height = (p * 100) + '%';
-  });
-}
-
-// Home page: the What's-New story (stories.wn) plays inside the release
-// section; every other story becomes a chapter under #stories. Narrow
-// screens / reduced motion get the flat stacked variant of each track.
-function buildHomeStories(R) {
-  const wnTrack = document.getElementById('wn-story');
-  const host = document.getElementById('stories-body');
-  if (!R.stories || (!wnTrack && !host)) return;
-  window.__storyR = R;
-  initStoryEngine(() => buildHomeStories(window.__storyR));
-  const wide = storyWide();
-  if (wnTrack) {
-    const wn = R.stories.list.filter(s => s.key === R.stories.wn)[0];
-    const head = '<div class="story-track-head"><div class="wrap">' +
-      '<h2 class="sec">' + esc(R.wn.h) + '</h2>' +
-      '</div></div>';
-    const foot = '<div class="story-track-foot"><div class="wrap">' +
-      '<a href="docs.html#timeline">' + esc(R.wn.docs) + '</a> &nbsp;·&nbsp; ' +
-      '<a href="releases.html">' + esc(R.wn.notes) + '</a></div></div>';
-    if (wn) renderStoryTrack(wnTrack, wn.steps, !wide, head, foot);
-  }
-  if (host) {
-    const rest = R.stories.list.filter(s => s.key !== R.stories.wn);
-    // A release story opens with its own title card carrying the same heading — printed
-    // twice, a screen apart, it reads as a bug. The chapter keeps the heading (and gains
-    // the release it belongs to, which was nowhere on the page); the card drops it.
-    const chapters = rest.map(s => {
-      const opener = s.steps[0] || {};
-      const version = (opener.newsTitle || '').match(/\d+(?:\.\d+)+/);
-      const steps = opener.t === s.h
-        ? [Object.assign({}, opener, { t: '' })].concat(s.steps.slice(1))
-        : s.steps;
-      return { story: s, steps: steps, version: version ? version[0] : '' };
-    });
-    host.innerHTML = chapters.map((c, i) =>
-      '<section class="story-chapter"><div class="wrap"><h2 class="sec">' + esc(c.story.h) +
-      (c.version ? '<span class="story-ver">' + esc(c.version) + '</span>' : '') + '</h2>' +
-      '<p class="sub">' + esc(c.story.sub) + '</p></div>' +
-      '<div class="story-track" data-story="' + i + '"></div></section>').join('');
-    [].slice.call(host.querySelectorAll('.story-track')).forEach((tr, i) =>
-      renderStoryTrack(tr, chapters[i].steps, !wide));
-  }
-  updateStoryTracks();
-}
-
-function buildFeatures(R) {
-  const host = document.getElementById('features-grid');
-  if (!host) return;
-  host.innerHTML = R.feat.cards.map(c =>
-    '<div class="card"><div class="ico">' + c.i + '</div><h3>' + esc(c.t) + '</h3><p>' + esc(c.d) + '</p></div>').join('');
+  dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
 }
 
 // Docs: grouped left-sidebar navigation. Sections are the items; their <h3>

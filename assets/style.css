@@ -162,88 +162,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .relbody ul ul li b{color:#ccd2dd;font-weight:600}
 .relbody hr{border:none;border-top:1px solid var(--border);margin:12px 0}
 
-/* scrollytelling stories */
-.story-track{position:relative}
-.story-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
-.story-grid{display:grid;grid-template-columns:minmax(320px,40%) 1fr;gap:56px;width:100%;max-width:1240px;margin:0 auto;padding:0 32px;align-items:center}
-.story-text{position:relative;min-height:380px}
-.story-step{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(30px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
-.story-step.on{opacity:1;transform:none;pointer-events:auto}
-.story-step h3{font-size:30px;line-height:1.2;margin:0 0 12px}
-.story-step p{color:var(--muted);font-size:16px;margin:0 0 14px}
-.story-step ul{margin:0;padding-left:20px}
-.story-step li{color:var(--muted);font-size:14px;margin:7px 0}
-.story-shot{position:relative;height:100vh}
-.story-shot img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.965);max-width:100%;max-height:86vh;border:1px solid var(--border);border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.5);opacity:0;transition:opacity .5s ease,transform .5s ease}
-.story-shot img.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.story-bar{position:absolute;left:14px;top:14vh;bottom:14vh;width:2px;background:var(--border);border-radius:1px}
-.story-bar span{display:block;width:100%;height:0;background:var(--accent);border-radius:1px;transition:height .15s linear}
-
-/* What's-New: the release caption and its doc links are pinned inside the
-   sticky panel, so both ride with the slides for the whole story. Content is
-   top-anchored so caption, step text and slide read as one block. */
-#whats-new{padding:0}
-.story-sticky.with-head{top:59px;height:calc(100vh - 59px);flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px}
-/* Caption at the top, the slide filling everything under it. The stage is the panel rather
-   than a box floating in it: a short slide — a card, a transcript — centres inside a stage that
-   is already the right size, instead of pushing a hole between the caption and the text. */
-.story-sticky.with-head .story-grid{flex:1 1 auto;min-height:0;align-content:stretch;align-items:stretch}
-.story-sticky.with-head .story-text{min-height:0}
-.story-sticky.with-head .story-step{justify-content:flex-start}
-.story-sticky.with-head .story-shot{height:100%;min-height:0}
-.story-sticky.with-head .story-shot img{max-height:100%}
-/* The slide starts where the text starts. Centred in a full-height stage, a short slide — the
-   release card, a transcript — hung half a screen below the paragraph it belongs to, and the
-   two read as different sections of the page rather than as one thing said twice. */
-.story-sticky.with-head .story-shot > *{top:0;transform:translate(-50%,0) scale(.965)}
-.story-sticky.with-head .story-shot > .on{transform:translate(-50%,0) scale(1)}
-.story-track-head{padding:14px 0 0}
-.story-track-head .sec{margin-bottom:0}
-.story-track-foot{padding:10px 0 14px;font-size:14px}
-.story-track.flat .story-track-head{padding:26px 0 0}
-.story-track.flat .story-track-foot{padding:14px 0 0}
-
-/* what's-added card: the slide that opens a release story */
-.story-news{width:min(620px,96%);background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:10px 26px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
-.story-news-h{padding:14px 2px 12px;border-bottom:1px solid var(--border);font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
-.story-new{display:flex;align-items:flex-start;gap:14px;padding:14px 2px;border-bottom:1px solid var(--border)}
-.story-new:last-child{border-bottom:0}
-.story-new span{flex:none;color:#5fc98c;font-size:17px;font-weight:700;line-height:1.45}
-.story-new p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
-.story-new p b{color:var(--text);font-weight:600}
-.story-shot .story-news{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.965);opacity:0;transition:opacity .5s ease,transform .5s ease}
-.story-shot .story-news.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.story-flat-step .story-news{margin:0 auto}
-
-/* transcript slide: what a headless step actually looks like — an MCP session,
-   the calls the agent made and what came back */
-.story-code{width:min(760px,96%);margin:0;background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:20px 22px;box-shadow:0 24px 70px rgba(0,0,0,.5);font-family:var(--mono);font-size:12.5px;line-height:1.75;color:var(--muted)}
-/* a transcript line is quoted verbatim, so a long one wraps rather than being cut off
-   or hidden behind a horizontal scrollbar nobody uses mid-slide; the hanging indent
-   keeps a wrapped tail from reading as a line of its own */
-.story-code div{white-space:pre-wrap;padding-left:1.8em;text-indent:-1.8em}
-.story-code .cmd{color:#6fa8ff}
-.story-shot .story-code{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.965);opacity:0;transition:opacity .5s ease,transform .5s ease}
-.story-shot .story-code.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.story-flat-step .story-code{margin:0 auto}
-@media(max-width:860px){.story-code{font-size:11.5px;padding:14px 12px}}
-
-/* stories section: a chapter (heading + track) per story */
-.stories-head{padding:8px 0 0}
-.stories-head p{color:var(--muted);max-width:720px}
-.story-chapter{padding:34px 0 0;border-top:1px solid var(--border);margin-top:34px}
-.story-chapter:first-child{border-top:0;margin-top:8px}
-.story-chapter .sub{margin-bottom:6px;max-width:720px}
-.story-ver{display:inline-block;margin-left:12px;padding:2px 9px;border:1px solid var(--border);border-radius:999px;background:var(--panel2);color:var(--muted);font-size:13px;font-weight:600;vertical-align:middle}
-
-/* flat story fallback: stacked step blocks on narrow screens / reduced motion */
-.story-track.flat{padding:4px 0 28px}
-.story-flat-step{max-width:1080px;margin:0 auto;padding:22px 24px 2px}
-.story-flat-step img{max-width:100%;max-height:80vh;border:1px solid var(--border);border-radius:10px;box-shadow:0 14px 44px rgba(0,0,0,.45);display:block;background:#000;margin:0 auto}
-.story-flat-step h3{font-size:17px;margin:12px 0 4px}
-.story-flat-step p{color:var(--muted);font-size:14px}
-@media(max-width:860px){.story-flat-step{padding:18px 16px 0}}
-
 /* --- docs: grouped left-sidebar navigation ------------------------------ */
 .docs-cols{display:grid;grid-template-columns:250px minmax(0,1fr);gap:46px;align-items:start;margin-top:26px}
 .docs-side{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow-y:auto;padding:4px 16px 24px 0;border-right:1px solid var(--border)}
@@ -284,3 +202,45 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 .rel-links{margin-top:12px;font-size:13px}
 .rel-links a{display:inline-flex;align-items:center}
+
+/* Timeline release overview */
+#whats-new{padding:0;scroll-margin-top:64px}
+#release-overview{display:grid;grid-template-columns:1.13fr 1fr;gap:clamp(26px,4vw,60px);max-width:1240px;margin:auto;padding:44px 32px;align-items:center}
+.release-preview h2,.release-changes h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent-soft)}
+.release-preview h3{font-size:clamp(28px,2.6vw,38px);line-height:1.15;margin:10px 0 12px}
+.release-preview p,.release-zoom p{font-size:16px;color:#b3b9c7}
+.release-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0 18px}
+.release-gallery button,.release-zoom{background:var(--panel);color:var(--text);border:1px solid #393e4c;border-radius:12px;overflow:hidden}
+.release-gallery button{font:inherit;cursor:zoom-in;display:flex;flex-direction:column;text-align:left}
+.release-gallery button:is(:hover,:focus-visible){border-color:var(--accent-soft)}
+.release-gallery button:first-child{grid-column:1/-1}
+.release-crop{display:block;position:relative;overflow:hidden;aspect-ratio:1.95;width:100%}
+.release-crop img{position:absolute;max-width:none;width:374%;left:-153%;top:-135%}
+.release-gallery button:first-child .release-crop{aspect-ratio:1.78}
+.release-gallery button:first-child img{width:170.3%;left:-69%;top:-46.5%}
+.release-gallery button:last-child img{width:356%;left:-199.5%;top:-66%}
+.release-caption,.release-links,.release-zoom form{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.release-caption{padding:9px 12px;width:100%;border-top:1px solid var(--border)}
+.release-caption b{font:12px var(--mono);color:var(--accent-soft)}
+.release-caption span{margin-left:auto;font-size:18px;color:var(--accent-soft)}
+.release-links{gap:20px;flex-wrap:wrap}
+.release-changes{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:24px 28px}
+.release-changes ul{list-style:none;color:#b3b9c7;line-height:1.5}
+.release-changes strong{color:var(--text)}
+.release-changes li{margin-top:12px}
+.release-changes h3:first-child{color:#75d6a3}
+.release-changes h3:last-of-type{color:#cf9bff}
+.release-changes ul+h3{margin-top:20px;border-top:1px solid #373b46;padding-top:18px}
+.release-zoom{margin:auto;width:min(94vw,1420px);overflow:auto}
+.release-zoom::backdrop{background:#080a10db}
+.release-zoom form,.release-zoom p{padding:12px 18px}
+.release-zoom button{margin-left:auto;font-size:24px;background:none;color:inherit;border:none;width:36px;cursor:pointer}
+.release-zoom img{display:block;width:100%;max-height:72vh;object-fit:contain}
+@media(max-width:959px){
+  #release-overview{grid-template-columns:100%;max-width:720px;padding:28px 18px}
+  .release-changes{padding:18px}
+}
+@media(max-width:540px){
+  #whats-new{scroll-margin-top:124px}
+  .release-gallery{grid-template-columns:100%}
+}
